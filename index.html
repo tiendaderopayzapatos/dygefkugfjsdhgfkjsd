@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Te amo Scarlet 💖</title>
+  <style>
+    :root{
+      --bg1:#0b1020; /* noche */
+      --bg2:#1a2340;
+      --moon:#f4f1c9;
+      --accent:#ff4d8d; /* lazo caja */
+      --gift:#ffd5ec;   /* caja rosada */
+      --text:#fff;
+      --btn:#ff4d8d;
+      --btn2:#c43d72;
+      --petal:#ff8eb5;  /* pétalos rosas */
+      --center:#ffe3f0; /* centro más suave y un poco menor */
+      --stem:#2a8f49;
+      --leaf:#1f6e36;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif;}
+    body{display:grid;place-items:center;background:radial-gradient(1200px 800px at 50% 40%, var(--bg2) 0%, var(--bg1) 80%);color:var(--text);overflow:hidden}
+    .container{position:relative;width:100%;height:100%;}
+
+    /* Intro */
+    .intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+    .title{font-size:clamp(22px,4vw,32px);font-weight:700;line-height:1.2}
+    .subtitle{opacity:.85;max-width:680px;font-size:clamp(14px,2.2vw,18px)}
+
+    .gift-wrap{position:relative; width:min(220px,55vw); aspect-ratio:1/1; display:grid;place-items:center;}
+    .gift{width:100%;height:100%;position:relative;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35)); animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    svg{display:block}
+
+    .btn{
+      appearance:none;border:0;cursor:pointer;color:#fff;background:linear-gradient(180deg,var(--btn),var(--btn2));
+      padding:14px 22px;border-radius:14px;font-size:clamp(15px,2.2vw,17px);font-weight:700;letter-spacing:.2px;
+      box-shadow:0 10px 24px rgba(255,58,141,.35), inset 0 1px 0 rgba(255,255,255,.25);
+      transition:transform .15s ease, filter .2s ease; text-transform:none
+    }
+    .btn:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .btn:active{transform:translateY(1px)}
+
+    /* Escena */
+    .scene{position:absolute; inset:0; display:none;}
+    body.reveal .intro{display:none}
+    body.reveal .scene{display:block; animation:fadeIn .9s ease both}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    .sky{position:absolute;inset:0;background:radial-gradient(1200px 800px at 50% 40%, var(--bg2) 0%, var(--bg1) 80%);}    
+
+    /* Luna cuarto menguante */
+    .moon{
+      position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);
+      width:min(180px,35vw);aspect-ratio:1/1;border-radius:50%;
+      background:radial-gradient(circle at 40% 50%, var(--moon) 60%, rgba(255,255,255,0) 70%);
+      box-shadow:0 0 60px 20px rgba(255,247,179,.25);
+      overflow:hidden;
+    }
+    .moon::before{
+      content:"";
+      position:absolute;left:35%;top:0;width:100%;height:100%;
+      background:var(--bg1);
+      border-radius:50%;
+    }
+
+    /* Estrellas */
+    .stars{position:absolute;inset:0;pointer-events:none}
+    .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s ease-in-out infinite;}
+    @keyframes twinkle{0%,100%{opacity:.35;filter:drop-shadow(0 0 2px #fff)}50%{opacity:1;filter:drop-shadow(0 0 6px #fff)}}
+
+    /* Texto */
+    .note{position:absolute;left:50%;top:8%;transform:translateX(-50%);text-align:center;max-width:90vw}
+    .note h2{margin:0 0 10px;font-size:clamp(22px,5vw,34px)}
+    .note p{margin:0;opacity:.9;font-size:clamp(14px,2.5vw,18px)}
+
+    /* Ramo */
+    .bouquet{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);width:min(680px,92vw);}
+    .bouquet svg{width:100%;height:auto;display:block;}
+    .sway{transform-origin:50% 100%; animation:sway 6s ease-in-out infinite alternate}
+    @keyframes sway{0%{transform:rotate(-2deg)}100%{transform:rotate(2.2deg)}}
+
+    /* Botón volver */
+    .back{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600}
+    .back:hover{background:rgba(255,255,255,.1)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Intro -->
+    <section class="intro">
+      <div class="gift-wrap">
+        <!-- Caja regalo -->
+        <svg class="gift" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="160" cy="290" rx="90" ry="16" fill="rgba(0,0,0,.18)"/>
+          <rect x="60" y="120" width="200" height="130" rx="16" fill="var(--gift)"/>
+          <rect x="148" y="120" width="24" height="130" fill="var(--accent)"/>
+          <rect x="45" y="100" width="230" height="40" rx="12" fill="var(--gift)"/>
+          <rect x="157" y="92" width="6" height="55" fill="var(--accent)"/>
+          <g fill="var(--accent)">
+            <path d="M160 85c-20-28-44-36-55-26-9 9-1 28 26 36 11 3 20 4 29-10z"/>
+            <path d="M160 85c20-28 44-36 55-26 9 9 1 28-26 36-11 3-20 4-29-10z"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="title">💖 Te amo Scarlet 💖</h1>
+      <p class="subtitle">Tengo una invitación muy especial para ti…</p>
+      <button class="btn" id="reveal">Descúbrela aquí</button>
+    </section>
+
+    <!-- Escena -->
+    <section class="scene">
+      <div class="sky">
+        <div class="stars" id="stars"></div>
+        <div class="moon"></div>
+      </div>
+      <div class="note">
+        <h2>Te amo Scarlet 💕</h2>
+        <p>Esto es una invitación formal para ir a McDonald's a comprar la muñeca de Hello Kitty 🍔🐱</p>
+      </div>
+
+      <div class="bouquet">
+        <!-- Ramo completo -->
+        <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+          <!-- Definición reutilizable de una flor -->
+          <defs>
+            <g id="flor">
+              <g fill="var(--petal)">
+                <ellipse rx="20" ry="50" transform="rotate(0) translate(0,-68)"/>
+                <ellipse rx="20" ry="50" transform="rotate(45) translate(0,-68)"/>
+                <ellipse rx="20" ry="50" transform="rotate(90) translate(0,-68)"/>
+                <ellipse rx="20" ry="50" transform="rotate(135) translate(0,-68)"/>
+                <ellipse rx="20" ry="50" transform="rotate(180) translate(0,-68)"/>
+                <ellipse rx="20" ry="50" transform="rotate(225) translate(0,-68)"/>
+                <ellipse rx="20" ry="50" transform="rotate(270) translate(0,-68)"/>
+                <ellipse rx="20" ry="50" transform="rotate(315) translate(0,-68)"/>
+              </g>
+              <!-- centro un poquito más pequeño -->
+              <circle r="32" fill="var(--center)"/>
+            </g>
+          </defs>
+
+          <g class="sway">
+            <!-- Tallos (5) abiertos en abanico -->
+            <g stroke="var(--stem)" stroke-width="12" fill="none" stroke-linecap="round">
+              <path d="M450 600 C 500 520 560 440 610 350"/>
+              <path d="M450 600 C 470 520 485 430 500 300"/>
+              <path d="M450 600 C 430 520 400 450 380 360"/>
+              <path d="M450 600 C 480 560 510 520 540 460"/>
+              <path d="M450 600 C 430 560 420 520 430 470"/>
+            </g>
+
+            <!-- Hojas -->
+            <g fill="var(--leaf)">
+              <ellipse cx="500" cy="470" rx="42" ry="20" transform="rotate(22 500 470)"/>
+              <ellipse cx="420" cy="520" rx="38" ry="18" transform="rotate(-18 420 520)"/>
+              <ellipse cx="540" cy="520" rx="38" ry="18" transform="rotate(15 540 520)"/>
+            </g>
+
+            <!-- Colocación de flores (separadas, rotadas y escaladas) -->
+            <use href="#flor" transform="translate(610,350) rotate(-6) scale(1.08)"/>
+            <use href="#flor" transform="translate(500,290) rotate(6) scale(0.96)"/>
+            <use href="#flor" transform="translate(380,360) rotate(-10) scale(1.02)"/>
+            <use href="#flor" transform="translate(540,460) rotate(9) scale(0.84)"/>
+            <use href="#flor" transform="translate(430,470) rotate(-7) scale(0.84)"/>
+          </g>
+        </svg>
+      </div>
+
+      <button class="back" id="backBtn">Volver</button>
+    </section>
+  </div>
+
+  <script>
+    const revealBtn = document.getElementById('reveal');
+    const backBtn = document.getElementById('backBtn');
+    revealBtn?.addEventListener('click',()=>{
+      document.body.classList.add('reveal');
+      createStars(200);
+    });
+    backBtn?.addEventListener('click',()=>{
+      document.body.classList.remove('reveal');
+    });
+
+    function createStars(n=150){
+      const wrap = document.getElementById('stars');
+      wrap.innerHTML = '';
+      for(let i=0;i<n;i++){
+        const s = document.createElement('div');
+        s.className='star';
+        const size = Math.random()*2 + 1;
+        s.style.width = size+'px';
+        s.style.height = size+'px';
+        s.style.left = Math.random()*100+'%';
+        s.style.top  = Math.random()*100+'%';
+        s.style.animationDelay = (Math.random()*3)+'s';
+        s.style.opacity = (0.35 + Math.random()*0.65);
+        wrap.appendChild(s);
+      }
+    }
+  </script>
+</body>
+</html>
